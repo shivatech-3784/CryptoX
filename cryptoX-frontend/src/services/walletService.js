@@ -7,6 +7,3 @@ export const getPortfolio = async () => {
   // res.data.data now has { coins, balance }
   return res;
 };
-
-export const addFunds = (amount) => 
-  api.post("/wallet/add-funds", { amount });

@@ -15,7 +15,7 @@ import { useWallet } from '../hooks/useWallet';
 ChartJS.register(LineElement, ArcElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend);
 
 const Dashboard = () => {
-  const { wallet, transactions, handleAddFunds, handleWithdrawFunds } = useWallet();
+  const { wallet, transactions } = useWallet(); // <-- removed Add/Withdraw
   const [prices, setPrices] = useState({});
 
   const fetchPrices = async (coinIds) => {
@@ -35,22 +35,33 @@ const Dashboard = () => {
     fetchPrices(coinIds).then(setPrices);
   }, [wallet.coins]);
 
-  const totalCoinValue = wallet.coins.reduce((sum, c) => sum + (c.quantity || 0) * (prices[c.coinId]?.inr || 0), 0);
+  const totalCoinValue = wallet.coins.reduce(
+    (sum, c) => sum + (c.quantity || 0) * (prices[c.coinId]?.inr || 0),
+    0
+  );
   const totalPortfolioValue = (wallet.balance || 0) + totalCoinValue;
-
-  const alerts = ['BTC dropped 5%', 'Order failed: ETH'];
-  const topGainers = ['TON +12%', 'SOL +9%', 'MATIC +6%'];
-  const topLosers = ['DOGE -5%', 'SHIB -4%', 'XRP -3%'];
-  const trending = ['BTC', 'ETH', 'DOGE'];
 
   const lineChartData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-    datasets: [{ label: 'Portfolio Value', data: [100000, 105000, 110000, 115000, totalPortfolioValue], borderColor: 'rgb(59 130 246)', fill: false }]
+    datasets: [
+      {
+        label: 'Portfolio Value',
+        data: [100000, 105000, 110000, 115000, totalPortfolioValue],
+        borderColor: 'rgb(59 130 246)',
+        fill: false
+      }
+    ]
   };
 
   const pieChartData = {
     labels: wallet.coins.map(c => c.coinName || 'Unknown'),
-    datasets: [{ label: 'Asset Allocation', data: wallet.coins.map(c => (c.quantity || 0) * (prices[c.coinId]?.inr || 0)), backgroundColor: ['#f87171', '#60a5fa', '#facc15', '#34d399', '#a78bfa'] }]
+    datasets: [
+      {
+        label: 'Asset Allocation',
+        data: wallet.coins.map(c => (c.quantity || 0) * (prices[c.coinId]?.inr || 0)),
+        backgroundColor: ['#f87171', '#60a5fa', '#facc15', '#34d399', '#a78bfa']
+      }
+    ]
   };
 
   if (!wallet.coins.length) return <div className="p-6">Loading dashboard...</div>;
@@ -75,12 +86,6 @@ const Dashboard = () => {
             <li>Cash: ₹{(wallet.balance || 0).toFixed(2)}</li>
           </ul>
         </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="flex flex-wrap gap-4">
-        <button onClick={handleAddFunds} className="px-4 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700">Add Funds</button>
-        <button onClick={handleWithdrawFunds} className="px-4 py-2 bg-red-600 text-white rounded-lg shadow hover:bg-red-700">Withdraw</button>
       </div>
 
       {/* Charts */}

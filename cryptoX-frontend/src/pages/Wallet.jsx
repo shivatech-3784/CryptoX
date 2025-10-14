@@ -3,8 +3,7 @@ import WalletOverview from '../components/Wallet/WalletOverview';
 import { useWallet } from '../hooks/useWallet';
 
 const Wallet = () => {
-  const { wallet, handleAddFunds, handleWithdrawFunds } = useWallet();
-
+  const { wallet } = useWallet(); 
   if (!wallet) return <div>Loading...</div>;
 
   return (
@@ -12,8 +11,6 @@ const Wallet = () => {
       <WalletOverview
         balance={wallet.balance}
         coins={wallet.coins}
-        onAddFunds={handleAddFunds}
-        onWithdrawFunds={handleWithdrawFunds}
       />
     </div>
   );

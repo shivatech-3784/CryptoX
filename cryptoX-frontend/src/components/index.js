@@ -8,7 +8,7 @@ import LogoutBtn from "./Layout/Header/LogoutBtn";
 
 // UI
 import Button from "./Ui/Button";
-import Select from "./Ui/Select";
+import Select from "./Ui/Select.jsx";
 import Input from "./Ui/Input";
 
 // Auth

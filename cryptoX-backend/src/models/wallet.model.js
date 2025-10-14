@@ -15,15 +15,7 @@ const walletSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
-  balance: { // 🆕 New field for available funds
-    type: Number,
-    default: 0
-  },
-  invested: {
-    type: Number,
-    default: 0
-  },
-  coins: [coinSchema]
+  coins: [coinSchema]  // ✅ Coins only
 }, { timestamps: true });
 
 export const Wallet = mongoose.model("Wallet", walletSchema);

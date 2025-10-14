@@ -1,37 +1,34 @@
-import React from 'react';
+import React from "react";
 
-const WalletOverview = ({ balance, coins, onAddFunds, onWithdrawFunds }) => {
+const WalletOverview = ({ balance, coins }) => {
   return (
     <div className="bg-white rounded-xl shadow p-6 space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Wallet Balance: ₹{balance.toFixed(2)}</h2>
-        <div className="flex gap-4">
-          <button onClick={onAddFunds} className="px-4 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700">Add Funds</button>
-          <button onClick={onWithdrawFunds} className="px-4 py-2 bg-red-600 text-white rounded-lg shadow hover:bg-red-700">Withdraw</button>
-        </div>
+      <div className="text-center">
+        <h2 className="text-3xl font-bold">Wallet Balance: ₹{balance.toFixed(2)}</h2>
       </div>
 
       <div>
-        <h3 className="text-xl font-bold mb-2">Your Coins</h3>
-        {coins.length === 0 ? <p>No coins in wallet.</p> : (
-          <table className="w-full text-left border">
-            <thead>
-              <tr>
-                <th className="border px-2 py-1">Coin</th>
-                <th className="border px-2 py-1">Quantity</th>
-                <th className="border px-2 py-1">Invested Value (₹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {coins.map(coin => (
-                <tr key={coin.coinId}>
-                  <td className="border px-2 py-1">{coin.coinName}</td>
-                  <td className="border px-2 py-1">{coin.quantity}</td>
-                  <td className="border px-2 py-1">{coin.totalInvested}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <h3 className="text-2xl font-semibold mb-4">Your Coins</h3>
+
+        {coins.length === 0 ? (
+          <p>No coins in wallet.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {coins.map((coin) => (
+              <div
+                key={coin.coinId}
+                className="flex flex-col bg-gray-50 rounded-lg p-4 shadow hover:shadow-lg transition"
+              >
+                <h4 className="font-semibold text-lg">{coin.coinName}</h4>
+                <p>
+                  Quantity: <span className="font-medium">{coin.quantity.toFixed(4)}</span>
+                </p>
+                <p>
+                  Invested: ₹<span className="font-medium">{coin.totalInvested}</span>
+                </p>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </div>

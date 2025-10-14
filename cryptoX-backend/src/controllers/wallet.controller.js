@@ -13,24 +13,23 @@ export const getUserWallet = asyncHandler(async (req, res) => {
   // Filter out coins with negligible quantity
   wallet.coins = wallet.coins.filter((coin) => coin.quantity >= 1e-6);
 
-  // If all coins were removed
+  // If no coins exist after filtering
   if (wallet.coins.length === 0) {
-    // Keep returning balance even if coins are empty
     return res.status(200).json(
       new ApiResponse(
         200,
-        { coins: [], balance: wallet.balance || 0 },
-        "Wallet is empty but balance available"
+        { coins: [] },
+        "Wallet is empty"
       )
     );
   }
 
-  await wallet.save(); // Save updated wallet
+  await wallet.save(); // Save the filtered result
 
   return res.status(200).json(
     new ApiResponse(
       200,
-      { coins: wallet.coins, balance: wallet.balance || 0 }, // include balance
+      { coins: wallet.coins },
       "Wallet data fetched"
     )
   );

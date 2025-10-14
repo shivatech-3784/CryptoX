@@ -15,8 +15,6 @@ import Transaction from './pages/Transaction.jsx'; // ✅ ADD THIS
 import NotFound from './pages/Notfound.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
-import PaymentSuccess from './pages/PaymentSuccess.jsx';
-
 import Protected from './components/Protected.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 
@@ -90,14 +88,6 @@ createRoot(document.getElementById('root')).render(
               element={
                 <Protected authentication={true}>
                   <Transaction />
-                </Protected>
-              }
-            />
-            <Route
-              path="payment-success"
-              element={
-                <Protected authentication={true}>
-                  <PaymentSuccess />
                 </Protected>
               }
             />

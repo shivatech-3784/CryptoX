@@ -29,6 +29,10 @@ const userSchema = new Schema({
         type:String,
         minlength:5,
         required:[true,'password is required']
+    },
+    balance:{
+        type:Number,
+        default:0
     }
 
 }, { timestamps: true })

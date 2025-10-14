@@ -8,7 +8,6 @@ import {createUser,
         updateAccountDetails} from "../controllers/user.controller.js";
 
 import { verifyJWT } from "../middlewares/auth.middleware.js";
-import { get } from "mongoose";
 
 const router = Router();
 
